@@ -43,7 +43,7 @@ def figure1():
     ax[1].grid(color="#dddddd", lw=0.5)
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(os.path.join(OUT, f"Figure1_Pell_pencil.{ext}"), dpi=400, facecolor="white")
+        fig.savefig(os.path.join(OUT, f"Figure1_Pell_pencil.{ext}"), dpi=600, facecolor="white")
     plt.close(fig)
     return zs
 
@@ -88,7 +88,7 @@ def figure2():
         ax.text(xx + 0.45, yy, lab, va="center", fontsize=7.5)
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(os.path.join(OUT, f"Figure2_decidability_map.{ext}"), dpi=400, facecolor="white")
+        fig.savefig(os.path.join(OUT, f"Figure2_decidability_map.{ext}"), dpi=600, facecolor="white")
     plt.close(fig)
 
 
@@ -128,7 +128,7 @@ def figure3():
     ax.set_ylim(-0.35, 1.05)
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(os.path.join(OUT, f"Figure3_symmetriser_threshold.{ext}"), dpi=400, facecolor="white")
+        fig.savefig(os.path.join(OUT, f"Figure3_symmetriser_threshold.{ext}"), dpi=600, facecolor="white")
     plt.close(fig)
 
 

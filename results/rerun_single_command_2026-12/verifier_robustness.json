@@ -1,0 +1,32 @@
+{
+ "scenario_classes": 25,
+ "forged": 34,
+ "forged_rejected": 34,
+ "false_acceptances": 0,
+ "genuine": 18,
+ "genuine_accepted": 18,
+ "false_rejections": 0,
+ "mutants": 720,
+ "mutants_rejected": 642,
+ "mutants_accepted_equivalent": 78,
+ "mutants_false_acceptances": 0,
+ "property_instances": 40,
+ "boundary_checks": 8,
+ "boundary_passed": 8,
+ "structural_cases": 27,
+ "structural_rejected": 25,
+ "structural_resource_limited": 2,
+ "edge_genuine": 3,
+ "edge_genuine_accepted": 3,
+ "verifier_line_coverage": 0.987,
+ "verifier_lines_executable": 553,
+ "verifier_unreached_lines": [
+  "279: raise ValueError(\"budget must be a nonnegative integer or None\")",
+  "301: except (MemoryError, RecursionError, OverflowError):",
+  "302: return \"RESOURCE_LIMIT\"",
+  "490: raise Reject(\"minimal polynomial must be monic\")",
+  "496: raise Reject(\"field element must have e coordinates\")",
+  "560: return False",
+  "575: return False"
+ ]
+}

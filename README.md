@@ -3,8 +3,14 @@
 Reproduces every computation reported in Section 8 of the manuscript, Tables 1–5, Figures 1–3, the
 Mathematical Supplement and the Supplementary Material.
 
-Author: Turker Tuncer, Department of Digital Forensics Engineering, Technology Faculty, Firat University,
-Elazig, Turkiye (turkertuncer@firat.edu.tr; ORCID 0000-0002-5126-6445).
+Authors: Turker Tuncer¹ (turkertuncer@firat.edu.tr; ORCID 0000-0002-5126-6445), Sengul Dogan¹,* (sdogan@firat.edu.tr;
+ORCID 0000-0001-9677-5684) and Mehmet Baygin² (mehmet.baygin@erzurum.edu.tr; ORCID 0000-0001-6449-8950).
+
+¹ Department of Digital Forensics Engineering, Technology Faculty, Firat University, Elazig, Turkiye.  
+² Department of Computer Engineering, Faculty of Engineering and Architecture, Erzurum Technical University, 25050 Erzurum, Turkiye.  
+* Corresponding author.
+
+Repository: https://github.com/mhmtbygn/QuantumMotif (release v1.3.1).
 
 ## Run
 
@@ -76,7 +82,7 @@ seeds.
 
 ## Licence and citation
 
-`LICENSE` (MIT) and `CITATION.cff`. No DOI has been assigned; one should be added only after deposit.
+`LICENSE` (MIT) and `CITATION.cff`. The public repository is https://github.com/mhmtbygn/QuantumMotif; tag `v1.3.0` is the package submitted with the manuscript and tag `v1.3.1` the present version. No DOI has been assigned; one should be added only after deposit.
 
 
 ## Revision 1.3.0: verification provenance and domain
@@ -93,3 +99,10 @@ Original run files are archived in `results/baseline_1_2_0/`. The consolidated c
 ## Completed clean-environment regression audit
 
 The preceding partial-run provenance is historical. All 179 checks (100 A, 72 B, 7 C) were freshly executed and passed; all 25 collected pytest items passed, with no skipped or failed checks. All three figures were regenerated, and all 18 saved certificates were separately validated using Python -I -S. See `results/clean_test_1_3_0/verification_report.md` for exact method, environment, logs and limitations. The regression suite ran in shards, not as a second sequential `run_all.py` invocation. No package Python source file was changed.
+
+
+## Revision 1.3.1: author metadata and single-command rerun
+
+Version 1.3.1 changes no computational source file. The author metadata in `README.md`, `CITATION.cff` and `zenodo_metadata.json` list the three authors. `figures/make_figures.py` writes the PNG figures at 600 dpi instead of 400 dpi; the figures in `figures/` were regenerated with it.
+
+The single command `python run_all.py` was executed once more from an unmodified copy of version 1.3.0 (Python 3.11.16, SymPy 1.14.0, mpmath 1.4.1, NumPy 2.4.6, Matplotlib 3.11.2, Windows). All 179 checks (100 A, 72 B, 7 C) passed in 848.6 s, and `python -m pytest tests` passed all 25 items. The outputs of that run are stored in `results/rerun_single_command_2026-12/`. The exact columns of its `benchmarks.csv` coincide with `results/benchmarks.csv`; only run times differ (exact threshold 0.008 s to 41.5 s per family in the rerun, 0.015 s to 47.0 s in the reported run; peak memory below 2 MB in both). The files in `results/` outside that folder are the reported outputs of version 1.3.0 and were not overwritten. `results/SHA256SUMS.txt` was regenerated with `write_manifest()` after these changes; the manifest of version 1.3.0 is available at tag `v1.3.0`.
