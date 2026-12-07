@@ -1,0 +1,33 @@
+Clean run, 2026-12-03T14:57:36Z, fresh copy of the package in an empty directory
+Python 3.13.18
+definite_regime.checks                       0.5 s
+indefinite_regime.checks                    26.3 s
+indefinite_regime.checks_psd                83.1 s
+diophantine_encoding.checks                  0.7 s
+accretive_symmetrizer.checks                 2.2 s
+accretive_symmetrizer.checks_sharp           9.9 s
+accretive_symmetrizer.checks_theory        254.2 s
+complex_regime.checks                        7.3 s
+complex_regime.checks_rational              39.5 s
+complex_regime.checks_diagonal               0.2 s
+sign_balanced.checks                         0.2 s
+realisation.checks                           1.2 s
+certified_verification.checks                0.7 s
+certified_verification.adversarial          13.4 s
+staircase 1x1 0.021
+staircase 2x2 0.209
+staircase 3x3 1.398
+staircase 1x1x1 0.411
+staircase 1x2x1 1.883
+staircase 1x1x1x1 22.165
+product of 2 linear factors 0.004
+product of 3 linear factors 0.010
+product of 4 linear factors 0.026
+product of 5 linear factors 0.060
+product of 6 linear factors 0.126
+product of 7 linear factors 0.233
+product of 8 linear factors 0.427
+product of 9 linear factors 0.716
+benchmarks.run_benchmarks                   43.7 s
+{"tests": 168, "passed": 168, "failed": 0, "skipped": 0, "exact": 100, "certified": 61, "numerical": 7, "seconds": 499.4}
+RUNALL EXIT 0 SECONDS 500

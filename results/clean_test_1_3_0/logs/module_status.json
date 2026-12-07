@@ -1,0 +1,114 @@
+[
+  {
+    "module": "accretive_symmetrizer.checks_theory",
+    "exit": 0,
+    "checks": 16,
+    "passed": 16,
+    "seconds": 361.53
+  },
+  {
+    "module": "indefinite_regime.checks_psd",
+    "exit": 0,
+    "checks": 10,
+    "passed": 10,
+    "seconds": 205.13
+  },
+  {
+    "module": "indefinite_regime.checks",
+    "exit": 0,
+    "checks": 11,
+    "passed": 11,
+    "seconds": 44.74
+  },
+  {
+    "module": "complex_regime.checks_rational",
+    "exit": 0,
+    "checks": 4,
+    "passed": 4,
+    "seconds": 76.2
+  },
+  {
+    "module": "benchmarks.run_benchmarks",
+    "exit": 0,
+    "checks": 2,
+    "passed": 2,
+    "seconds": 88.47
+  },
+  {
+    "module": "accretive_symmetrizer.checks_sharp",
+    "exit": 0,
+    "checks": 8,
+    "passed": 8,
+    "seconds": 25.09
+  },
+  {
+    "module": "certified_verification.adversarial",
+    "exit": 0,
+    "checks": 40,
+    "passed": 40,
+    "seconds": 37.19
+  },
+  {
+    "module": "complex_regime.checks",
+    "exit": 0,
+    "checks": 8,
+    "passed": 8,
+    "seconds": 18.98
+  },
+  {
+    "module": "definite_regime.checks",
+    "exit": 0,
+    "checks": 18,
+    "passed": 18,
+    "seconds": 3.71
+  },
+  {
+    "module": "diophantine_encoding.checks",
+    "exit": 0,
+    "checks": 3,
+    "passed": 3,
+    "seconds": 4.66
+  },
+  {
+    "module": "accretive_symmetrizer.checks",
+    "exit": 0,
+    "checks": 6,
+    "passed": 6,
+    "seconds": 7.63
+  },
+  {
+    "module": "complex_regime.checks_diagonal",
+    "exit": 0,
+    "checks": 5,
+    "passed": 5,
+    "seconds": 2.93
+  },
+  {
+    "module": "sign_balanced.checks",
+    "exit": 0,
+    "checks": 1,
+    "passed": 1,
+    "seconds": 2.15
+  },
+  {
+    "module": "realisation.checks",
+    "exit": 0,
+    "checks": 20,
+    "passed": 20,
+    "seconds": 3.62
+  },
+  {
+    "module": "certified_verification.checks",
+    "exit": 0,
+    "checks": 27,
+    "passed": 27,
+    "seconds": 2.78
+  },
+  {
+    "module": "unit_tests",
+    "exit": 0,
+    "checks": 0,
+    "passed": 0,
+    "seconds": 1.25
+  }
+]

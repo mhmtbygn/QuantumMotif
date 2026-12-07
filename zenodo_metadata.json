@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "title": "Code package: Hermitian pencil realizations and the decidability of vanishing coefficients in resolvent expansions",
+    "upload_type": "software",
+    "description": "Reproducibility package accompanying the manuscript on Hermitian pencil realizations and the decidability of vanishing resolvent coefficients (Linear Algebra and its Applications submission). A single command (python run_all.py) runs all exact, certified and numerical checks; computes the exact admissible scaling thresholds of the accretive symmetriser (Theorem 5.11); checks the structure theory of common accretive symmetrisers (Theorems 5.12-5.14), the rational diagonal realisations (Example 5.16) and the phase-chain realisations (Theorem 7.2); writes zero-set certificates for rational and totally real algebraic data with an independent standard-library verifier, adversarial, mutation, property-based and boundary regression tests, a benchmark table, figures and a SHA-256 manifest.",
+    "creators": [
+      {
+        "name": "Tuncer, Turker",
+        "affiliation": "Department of Digital Forensics Engineering, Technology Faculty, Firat University, Elazig, Turkiye",
+        "orcid": "0000-0002-5126-6445"
+      }
+    ],
+    "access_right": "open",
+    "license": "mit",
+    "version": "1.3.0",
+    "keywords": [
+      "Hermitian pencils",
+      "Skolem problem",
+      "resolvent",
+      "certified computation",
+      "linear algebra",
+      "accretive symmetriser",
+      "Hilbert's tenth problem"
+    ],
+    "publication_date": "2026-12-03",
+    "language": "eng",
+    "notes": "DOI pending actual deposit. Revision audit distinguishes historical full run from fresh verifier checks; see README and results."
+  }
+}

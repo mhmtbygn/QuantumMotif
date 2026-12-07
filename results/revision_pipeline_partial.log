@@ -1,0 +1,6 @@
+definite_regime.checks                       0.9 s
+indefinite_regime.checks                    45.5 s
+indefinite_regime.checks_psd               201.9 s
+diophantine_encoding.checks                  1.4 s
+accretive_symmetrizer.checks                 3.6 s
+accretive_symmetrizer.checks_sharp          13.6 s

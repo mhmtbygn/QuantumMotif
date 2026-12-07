@@ -1,0 +1,20 @@
+# No DOI has been assigned; add one only after deposit.
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying article."
+title: "Code package: Hermitian pencil realizations and the decidability of vanishing coefficients in resolvent expansions"
+authors:
+  - family-names: Tuncer
+    given-names: Turker
+    affiliation: "Department of Digital Forensics Engineering, Technology Faculty, Firat University, Elazig, Turkiye"
+    email: "turkertuncer@firat.edu.tr"
+    orcid: "https://orcid.org/0000-0002-5126-6445"
+version: "1.3.0"
+date-released: "2026-12-03"
+license: MIT
+keywords:
+  - Hermitian pencil
+  - accretive symmetriser
+  - resolvent expansion
+  - Skolem problem
+  - Hilbert's tenth problem
+  - certified computation

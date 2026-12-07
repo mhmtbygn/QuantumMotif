@@ -1,0 +1,127 @@
+{
+ "format": "QuantumMotif zero-set certificate",
+ "version": 2,
+ "kind": "rational",
+ "instance": {
+  "H0": [
+   "-1",
+   "-1"
+  ],
+  "z": "0",
+  "V": [
+   [
+    [
+     "2",
+     "0"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "-2",
+     "0"
+    ]
+   ]
+  ],
+  "a": [
+   [
+    "1",
+    "0"
+   ],
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "b": [
+   [
+    "1",
+    "0"
+   ],
+   [
+    "1",
+    "0"
+   ]
+  ]
+ },
+ "instance_sha256": "1ad3589b1f5b782d2a915157be673f2add873c2671e4cddd0c03a02e8afe76d7",
+ "regime": "definite",
+ "exceptional_orders": [
+  0
+ ],
+ "exceptional_values": [
+  [
+   "2",
+   "0"
+  ]
+ ],
+ "classes": {
+  "0": {
+   "start": 2,
+   "components": {
+    "re": {
+     "kind": "exp",
+     "L": 1,
+     "p": [
+      "1",
+      "-4"
+     ],
+     "h": [
+      "8"
+     ],
+     "intervals": [
+      [
+       "5/2",
+       "5"
+      ]
+     ],
+     "weights": [
+      [
+       "8",
+       "8"
+      ]
+     ],
+     "signs": [
+      1
+     ],
+     "sigma": 0,
+     "zeros": [],
+     "mstar": -1,
+     "method": "Laguerre: all weights of one sign"
+    },
+    "im": {
+     "kind": "zero",
+     "L": 0,
+     "zeros": "all"
+    }
+   },
+   "zeros_m": []
+  },
+  "1": {
+   "start": 1,
+   "components": {
+    "re": {
+     "kind": "zero",
+     "L": 0,
+     "zeros": "all"
+    },
+    "im": {
+     "kind": "zero",
+     "L": 0,
+     "zeros": "all"
+    }
+   },
+   "zeros_m": "all"
+  }
+ },
+ "zero_set": [
+  "all n >= 1 with n = 1 mod 2"
+ ]
+}

@@ -1,0 +1,95 @@
+# Code package: Hermitian pencil realizations and vanishing resolvent coefficients
+
+Reproduces every computation reported in Section 8 of the manuscript, Tables 1–5, Figures 1–3, the
+Mathematical Supplement and the Supplementary Material.
+
+Author: Turker Tuncer, Department of Digital Forensics Engineering, Technology Faculty, Firat University,
+Elazig, Turkiye (turkertuncer@firat.edu.tr; ORCID 0000-0002-5126-6445).
+
+## Run
+
+    pip install -r requirements.txt          # pinned versions used for the reported results (Python 3.13)
+    python run_all.py                         # single entry point, about 7 minutes
+
+The run writes
+
+- `results/verification_report.json` and `results/verification_report.md` (every check, its category and outcome),
+- `results/certificates/certificate_NN.json` (rational data) and `algebraic_certificate_NN.json` with the matching
+  `algebraic_instance_NN.json` (totally real number fields),
+- `results/verifier_robustness.json` (forged certificates, mutation and property-based tests, malformed-input tests, line coverage and the list of unreached lines),
+- `results/benchmarks.csv` (two to nine blocks: scaling parameters, exact thresholds, bit sizes, condition
+  numbers, certificate sizes, run time and peak memory),
+- `figures/Figure1_Pell_pencil`, `Figure2_decidability_map`, `Figure3_symmetriser_threshold` (png and pdf),
+- `results/SHA256SUMS.txt` (SHA-256 of source, metadata and output files).
+
+The summary line printed at the end is also stored in the JSON report. Exit code 0 means that every check passed.
+
+Regression, unit and boundary regression tests (deterministic seeds; 25 pytest items):
+
+    pip install -r requirements-dev.txt
+    python -m pytest tests
+
+Independent certificate verification (standard library only, shares no code with the generator):
+
+    python -I certified_verification/verify_certificate.py results/certificates/certificate_01.json
+    python -I certified_verification/verify_certificate.py results/certificates/algebraic_certificate_01.json \
+           results/certificates/algebraic_instance_01.json
+
+## Layout
+
+- `exact_arithmetic/` exact rational and Gaussian-rational linear algebra, coefficient generation, the encoding
+  of Lemma 4.5, and the realisations of Theorems 4.1 and 4.2.
+- `definite_regime/` Theorem 3.1, Proposition 3.2, Theorem 3.3, Proposition 3.4, Example 3.5.
+- `indefinite_regime/` Theorems 4.1, 4.2, Example 4.4, Lemma 4.5, Theorems 4.6–4.8, Corollary 4.9, Proposition 7.1.
+- `diophantine_encoding/` the upward-closure reduction of Theorem 4.6(c).
+- `accretive_symmetrizer/` Theorems 5.5 and 5.8 (`construct.py`, `checks.py`, `checks_sharp.py`); Theorem 5.11, the
+  exact threshold by the polynomial tau, Sturm isolation and exact bisection (`threshold_exact.py`); Theorems
+  5.12–5.14, counterexamples, dual certificates, the space L and conditioning (`theory.py`, `checks_theory.py`).
+- `complex_regime/` Theorems 5.1, 5.2, 5.6, 5.7 (60-digit arithmetic); Lemma 5.9 and Theorem 5.10 (exact,
+  `rational.py`); Proposition 5.15 and Example 5.16, rational diagonal H0 (`diagonal.py`, `checks_diagonal.py`).
+- `sign_balanced/` Proposition 6.1.
+- `realisation/` Theorem 7.2 and Corollary 7.3: phase-chain realisations, tensor-train factorisations,
+  phase-triangular symmetrisers, fixed pencils.
+- `certified_verification/` certificate generator (`certificate.py`), algebraic data (`algebraic.py`,
+  Proposition 8.1), independent verifier (`verify_certificate.py`), certificate tests (`checks.py`) and the
+  adversarial, mutation, property-based and coverage tests (`adversarial.py`, Proposition 8.2).
+- `benchmarks/` the benchmark table of Section 8.4.
+- `figures/`, `results/`, `tests/`.
+
+## Categories
+
+A exact (integer, rational, Gaussian rational); B certified (exact Sturm isolation, exact rational interval
+arithmetic, rational logarithm bounds; certificates accepted by the independent verifier, forged certificates
+rejected); C numerical (mpmath, 40 to 60 digits). Condition numbers and the bounds of Theorem 5.14 are certified (category B) by exact LDL^T factorisations and rational Rayleigh quotients. Numerical checks are never reported as exact. No floating-point
+number is used in categories A and B.
+
+## Implementation domain and limitations
+
+Certificates are produced for rational or Gaussian-rational data in the definite regime or with a semidefinite
+coupling, and for totally real number-field data whose conjugate pencils are all definite (Proposition 8.1).
+Algebraic data outside that class are refused, although Theorem 3.1 still asserts decidability. The
+complex-energy constructions with diagonal H0 and algebraic data (Theorems 5.2, 5.6, 5.7) are evaluated
+numerically; their Gaussian-rational counterparts (Theorems 5.10, 7.2, Example 5.16) are exact. Finite-range checks
+do not prove statements for all orders, whereas certificates decide the zero problem for all orders of the
+instances they cover. Run times and memory in `benchmarks.csv` depend on the machine. Random instances use fixed
+seeds.
+
+## Licence and citation
+
+`LICENSE` (MIT) and `CITATION.cff`. No DOI has been assigned; one should be added only after deposit.
+
+
+## Revision 1.3.0: verification provenance and domain
+
+The original full run executed 168 checks (100 A, 61 B, 7 C), all successful. In the revised package the 29 original verifier-robustness checks are replaced by 40 freshly executed checks, all successful. The consolidated catalogue contains 179 checks (100 A, 72 B, 7 C): 139 retained results and 40 fresh results. This is not a claim of a completed full rerun of version 1.3.0.
+
+The revised independent verifier rejected 34 of 34 forged certificates in 25 classes and accepted 18 of 18 genuine certificates. Of 720 mutants, 642 were rejected and 78 accepted with equivalent claims; no false acceptance was observed. Forty property-based instances and eight new boundary checks passed. Of 27 structural cases, 25 were rejected and two returned RESOURCE_LIMIT; none was accepted. Three additional genuine edge certificates were accepted. Line coverage was 98.7% (553 executable lines, seven unreached). These tests are evidence, not a proof of correctness.
+
+The verifier checks exact Hermitian symmetry, dimensions and nonsingular unperturbed resolvent before selecting a regime. For number-field data it also checks monicity, irreducibility over the rationals, total reality and the definiteness conditions for all embeddings. A zero-degree component must be identically zero, as verified from the instance. The implementation distinguishes VALID, REJECTED and RESOURCE_LIMIT; the last status is inconclusive, not a negative mathematical answer. The finite work budget can be disabled; physical memory and runtime remain finite.
+
+Original run files are archived in `results/baseline_1_2_0/`. The consolidated catalogue is `results/revision_verification_report.json` and `.md`; fresh verifier-only results are `results/adversarial_reaudit.json` and `results/verifier_robustness.json`. Run `python run_all.py` and `python -m pytest tests` to regenerate the full suite. Then `python -c "from run_all import write_manifest; write_manifest()"` regenerates hashes after any log changes. `requirements-tested.txt` records the active interpreter packages used for the fresh audit, not a newly installed clean environment. Original pinned requirements are retained.
+
+
+## Completed clean-environment regression audit
+
+The preceding partial-run provenance is historical. All 179 checks (100 A, 72 B, 7 C) were freshly executed and passed; all 25 collected pytest items passed, with no skipped or failed checks. All three figures were regenerated, and all 18 saved certificates were separately validated using Python -I -S. See `results/clean_test_1_3_0/verification_report.md` for exact method, environment, logs and limitations. The regression suite ran in shards, not as a second sequential `run_all.py` invocation. No package Python source file was changed.

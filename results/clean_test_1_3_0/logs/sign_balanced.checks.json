@@ -1,0 +1,1 @@
+[{"section": "sign-balanced pencils", "test": "24 sign-balanced pencils (12 definite, 12 indefinite direct sums), one to three couplings: F(n) = 0 exactly when no path of nonzero weight exists", "result": "Prop 6.1", "category": "A", "passed": true, "skipped": false, "detail": "24/24"}]

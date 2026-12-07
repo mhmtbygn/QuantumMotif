@@ -1,0 +1,140 @@
+{
+ "format": "QuantumMotif zero-set certificate",
+ "version": 2,
+ "kind": "rational",
+ "instance": {
+  "H0": [
+   "-1",
+   "1",
+   "2"
+  ],
+  "z": "0",
+  "V": [
+   [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ]
+  ],
+  "a": [
+   [
+    "1",
+    "0"
+   ],
+   [
+    "1",
+    "0"
+   ],
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "b": [
+   [
+    "1",
+    "0"
+   ],
+   [
+    "-1",
+    "0"
+   ],
+   [
+    "2",
+    "0"
+   ]
+  ]
+ },
+ "instance_sha256": "c4addd3f76892bb6e5d3f8d53ca61a4564472c16d1faf5376c14b4d80bd2306f",
+ "regime": "semidefinite coupling",
+ "exceptional_orders": [
+  0,
+  1
+ ],
+ "exceptional_values": [
+  [
+   "1",
+   "0"
+  ],
+  [
+   "0",
+   "0"
+  ]
+ ],
+ "classes": {
+  "0": {
+   "start": 2,
+   "components": {
+    "re": {
+     "kind": "zero",
+     "L": 0,
+     "zeros": "all"
+    },
+    "im": {
+     "kind": "zero",
+     "L": 0,
+     "zeros": "all"
+    }
+   },
+   "zeros_m": "all"
+  },
+  "1": {
+   "start": 3,
+   "components": {
+    "re": {
+     "kind": "zero",
+     "L": 0,
+     "zeros": "all"
+    },
+    "im": {
+     "kind": "zero",
+     "L": 0,
+     "zeros": "all"
+    }
+   },
+   "zeros_m": "all"
+  }
+ },
+ "zero_set": [
+  1,
+  "all n >= 2 with n = 0 mod 2",
+  "all n >= 3 with n = 1 mod 2"
+ ]
+}

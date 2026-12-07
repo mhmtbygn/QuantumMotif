@@ -1,0 +1,27 @@
+tests/test_boundary.py::test_infinite_threshold_detected
+tests/test_boundary.py::test_infinite_threshold_bisection_terminates
+tests/test_boundary.py::test_finite_threshold_endpoint_singular
+tests/test_boundary.py::test_zero_coupling_in_family
+tests/test_boundary.py::test_verifier_rejects_nan_and_infinity
+tests/test_regression.py::test_module[definite_regime.checks]
+tests/test_regression.py::test_module[indefinite_regime.checks]
+tests/test_regression.py::test_module[indefinite_regime.checks_psd]
+tests/test_regression.py::test_module[diophantine_encoding.checks]
+tests/test_regression.py::test_module[accretive_symmetrizer.checks]
+tests/test_regression.py::test_module[accretive_symmetrizer.checks_sharp]
+tests/test_regression.py::test_module[accretive_symmetrizer.checks_theory]
+tests/test_regression.py::test_module[complex_regime.checks]
+tests/test_regression.py::test_module[complex_regime.checks_rational]
+tests/test_regression.py::test_module[complex_regime.checks_diagonal]
+tests/test_regression.py::test_module[sign_balanced.checks]
+tests/test_regression.py::test_module[realisation.checks]
+tests/test_regression.py::test_module[certified_verification.checks]
+tests/test_regression.py::test_module[certified_verification.adversarial]
+tests/test_regression.py::test_module[benchmarks.run_benchmarks]
+tests/test_units.py::test_threshold_two_blocks_quadratic
+tests/test_units.py::test_pell_chain_dimension_seven
+tests/test_units.py::test_verifier_rejects_duplicate_keys_and_floats
+tests/test_units.py::test_simplest_between
+tests/test_verifier_domain.py::test_domain_and_resource_regressions
+
+25 tests collected in 1.41s
