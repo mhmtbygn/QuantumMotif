@@ -59,11 +59,11 @@ def figure2():
         (0, 3): (LGREEN, None, "decidable, semilinear\nzero sets\n(Proposition 6.1)"),
         (1, 0): (AMBER, "////", "equivalent to the\nSkolem problem;\nNP-hard (Cor. 4.3)"),
         (1, 1): (GREEN, None, "decidable\nwith certificate\n(Theorem 4.8)"),
-        (1, 2): (RED, None, "undecidable for nine\nor more couplings; two to\neight open (Prop. 7.4)"),
+        (1, 2): (RED, None, "undecidable for nine or\nmore couplings; 2–8 open,\n4–8 claimed in preprints\n(Prop. 7.4)"),
         (1, 3): (LGREEN, None, "decidable\n(direct sum of definite\nparts, Prop. 6.1)"),
         (2, 0): (AMBER, "////", "equivalent to the\nSkolem problem\n(Theorem 5.2, Cor. 5.3)"),
         (2, 1): (AMBER, "////", "equivalent to Skolem\nfor half-plane roots\n(Cor. 5.3(b))"),
-        (2, 2): (RED, None, "undecidable for nine or\nmore PSD couplings, also\nrational data (Thm 5.10)"),
+        (2, 2): (RED, None, "undecidable for nine or\nmore PSD couplings, also\nrational data (Thm 5.10);\n4–8 claimed in preprints"),
         (2, 3): ("#ffffff", None, "not defined\n(real data only)"),
     }
     fig, ax = plt.subplots(figsize=(7.6, 3.7))

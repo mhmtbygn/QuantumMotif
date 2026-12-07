@@ -11,7 +11,7 @@ ORCID 0000-0001-9677-5684) and Mehmet Baygin² (mehmet.baygin@erzurum.edu.tr; OR
 ² Department of Computer Engineering, Faculty of Engineering and Architecture, Erzurum Technical University, 25050 Erzurum, Turkiye.  
 * Corresponding author.
 
-Repository: https://github.com/mhmtbygn/QuantumMotif (latest release v1.3.2).
+Repository: https://github.com/mhmtbygn/QuantumMotif (latest release v1.3.3).
 
 ## Run
 
@@ -60,8 +60,9 @@ Independent certificate verification (standard library only, shares no code with
 - `certified_verification/` certificate generator (`certificate.py`), algebraic data (`algebraic.py`,
   Proposition 8.1), independent verifier (`verify_certificate.py`), certificate tests (`checks.py`) and the
   adversarial, mutation, property-based and coverage tests (`adversarial.py`, Proposition 8.2).
-- `benchmarks/` the benchmark table of Section 8.4 and the exact rational end points of the threshold intervals
-  (`exact_intervals.py`).
+- `benchmarks/` the benchmark table of Section 8.4, the exact rational end points of the threshold intervals
+  (`exact_intervals.py`), repeated timings (`repeat_timing.py`), the variable-ordering study of phase chains
+  (`ordering_study.py`) and the tight-binding examples (`tight_binding_examples.py`).
 - `figures/`, `results/`, `tests/`.
 
 ## Categories
@@ -84,7 +85,7 @@ seeds.
 
 ## Licence and citation
 
-`LICENSE` (MIT) and `CITATION.cff`. The public repository is https://github.com/mhmtbygn/QuantumMotif; tag `v1.3.0` is the package submitted with the manuscript; tags `v1.3.1` and `v1.3.2` are the revisions described below. No DOI has been assigned; one should be added only after deposit.
+`LICENSE` (MIT) and `CITATION.cff`. The public repository is https://github.com/mhmtbygn/QuantumMotif; tag `v1.3.0` is the package submitted with the manuscript; tags `v1.3.1`, `v1.3.2` and `v1.3.3` are the revisions described below. No DOI has been assigned; one should be added only after deposit.
 
 
 ## Revision 1.3.0: verification provenance and domain
@@ -117,3 +118,13 @@ The single command `python run_all.py` was executed once more from an unmodified
 `benchmarks/exact_intervals.py` writes `results/threshold_intervals_exact.csv` with the exact rational end points of the isolating intervals of the thresholds of Table 2 and decimal end points rounded outward to twelve places (lower end down, upper end up). The reports print these end points rounded to twelve places, so the two printed ends can coincide.
 
 In all published versions, an environment-variable setting of the earlier test platform is omitted from `results/clean_test_1_3_0/run_parallel.py` and from the wording of four historical report files, and the author metadata use ASCII spelling; the SHA-256 manifests stored by the earlier runs (for example in `results/rerun_single_command_2026-12/`) do not cover these edits. No computational source file of version 1.3.0 was changed. `results/SHA256SUMS.txt` was regenerated.
+
+
+## Revision 1.3.3: extended verification, ordering study, timings and examples
+
+No computational source file of version 1.3.0 was changed; the new scripts only call existing functions. The figure script changes two labels of Figure 2: unrefereed preprints claim undecidability for four to eight couplings.
+
+- `python -m certified_verification.extended_campaign` writes `results/verifier_extended_campaign.json`: 18 genuine certificates accepted; 1080 mutants (60 per certificate, seed 2027), 976 rejected and 104 accepted with unchanged zero set and instance; 120 property-based instances (seed 34), all accepted and consistent with direct evaluation; 34 forged certificates, 27 structural cases and 6 targeted inputs, none accepted; 24 edge, boundary and unit-level cases with the expected outcome; line coverage of `verify_certificate.py` 553 of 553 executable lines. Coverage is evidence, not a proof.
+- `python benchmarks/ordering_study.py` writes `results/ordering_study.csv`: the phase-chain dimension over all variable orderings for 20 polynomials. The minimum over orderings is an upper bound for the minimal realisation dimension, not a proof of minimality.
+- `python benchmarks/repeat_timing.py` writes `results/benchmarks_repeated.csv`: median, interquartile range and maximum of the threshold time over five repetitions after a warm-up call; the exact end points agreed in every repetition.
+- `python benchmarks/tight_binding_examples.py` writes `results/tight_binding_examples.json`: certified zero sets for SSH, Aharonov-Bohm and Anderson tight-binding examples and the closed-form zero set of the two-coupling SSH array.

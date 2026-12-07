@@ -1,0 +1,39 @@
+{
+ "genuine": 18,
+ "genuine_accepted": 18,
+ "forged": 34,
+ "forged_accepted": 0,
+ "structural": 27,
+ "structural_valid": 0,
+ "structural_resource_limit": 2,
+ "targeted": 6,
+ "targeted_valid": 0,
+ "targeted_status": {
+  "non-monic minimal polynomial": "REJECTED",
+  "field element with e - 1 coordinates": "REJECTED",
+  "reducible cubic minimal polynomial": "REJECTED",
+  "reducible quadratic minimal polynomial": "REJECTED",
+  "deeply nested JSON": "RESOURCE_LIMIT"
+ },
+ "invalid_budget_rejected": true,
+ "edge_and_unit_cases": 24,
+ "edge_and_unit_expected": 24,
+ "mutants": 1080,
+ "mutants_rejected": 976,
+ "mutants_accepted_equivalent": 104,
+ "mutants_false_acceptances": 0,
+ "property_instances": 120,
+ "property_accepted": 120,
+ "property_agree_direct_evaluation": 120,
+ "verifier_lines_executable": 553,
+ "verifier_lines_covered": 553,
+ "verifier_line_coverage": 1.0,
+ "verifier_unreached_lines": [],
+ "adversarial_total": 67,
+ "false_acceptances_total": 0,
+ "seconds": 150.9,
+ "seeds": {
+  "mutation": 2027,
+  "property": 34
+ }
+}

@@ -18,7 +18,7 @@ authors:
     affiliation: "Department of Computer Engineering, Faculty of Engineering and Architecture, Erzurum Technical University, 25050 Erzurum, Turkiye"
     email: "mehmet.baygin@erzurum.edu.tr"
     orcid: "https://orcid.org/0000-0001-6449-8950"
-version: "1.3.2"
+version: "1.3.3"
 date-released: "2026-12-07"
 license: MIT
 repository-code: "https://github.com/mhmtbygn/QuantumMotif"
