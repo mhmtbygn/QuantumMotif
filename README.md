@@ -1,7 +1,8 @@
 # Code package: Hermitian pencil realizations and vanishing resolvent coefficients
 
-Reproduces every computation reported in Section 8 of the manuscript, Tables 1–5, Figures 1–3, the
-Mathematical Supplement and the Supplementary Material.
+Reproduces every computation reported in Section 8 of the manuscript, the computed values in Tables 2, 3, 4 and 7,
+Figures 1–3, the Mathematical Supplement and the Supplementary Material. Tables 1, 5 and 6 (notation, verifier checks
+and complexity) contain no computed values.
 
 Authors: Turker Tuncer¹ (turkertuncer@firat.edu.tr; ORCID 0000-0002-5126-6445), Sengul Dogan¹,* (sdogan@firat.edu.tr;
 ORCID 0000-0001-9677-5684) and Mehmet Baygin² (mehmet.baygin@erzurum.edu.tr; ORCID 0000-0001-6449-8950).
@@ -10,12 +11,12 @@ ORCID 0000-0001-9677-5684) and Mehmet Baygin² (mehmet.baygin@erzurum.edu.tr; OR
 ² Department of Computer Engineering, Faculty of Engineering and Architecture, Erzurum Technical University, 25050 Erzurum, Turkiye.  
 * Corresponding author.
 
-Repository: https://github.com/mhmtbygn/QuantumMotif (release v1.3.1).
+Repository: https://github.com/mhmtbygn/QuantumMotif (latest release v1.3.2).
 
 ## Run
 
     pip install -r requirements.txt          # pinned versions used for the reported results (Python 3.13)
-    python run_all.py                         # single entry point, about 7 minutes
+    python run_all.py                         # single entry point, about 7 to 15 minutes depending on the machine
 
 The run writes
 
@@ -30,7 +31,7 @@ The run writes
 
 The summary line printed at the end is also stored in the JSON report. Exit code 0 means that every check passed.
 
-Regression, unit and boundary regression tests (deterministic seeds; 25 pytest items):
+Regression, unit and boundary regression tests (deterministic seeds; 26 pytest items from version 1.3.2, 25 before):
 
     pip install -r requirements-dev.txt
     python -m pytest tests
@@ -59,7 +60,8 @@ Independent certificate verification (standard library only, shares no code with
 - `certified_verification/` certificate generator (`certificate.py`), algebraic data (`algebraic.py`,
   Proposition 8.1), independent verifier (`verify_certificate.py`), certificate tests (`checks.py`) and the
   adversarial, mutation, property-based and coverage tests (`adversarial.py`, Proposition 8.2).
-- `benchmarks/` the benchmark table of Section 8.4.
+- `benchmarks/` the benchmark table of Section 8.4 and the exact rational end points of the threshold intervals
+  (`exact_intervals.py`).
 - `figures/`, `results/`, `tests/`.
 
 ## Categories
@@ -82,7 +84,7 @@ seeds.
 
 ## Licence and citation
 
-`LICENSE` (MIT) and `CITATION.cff`. The public repository is https://github.com/mhmtbygn/QuantumMotif; tag `v1.3.0` is the package submitted with the manuscript and tag `v1.3.1` the present version. No DOI has been assigned; one should be added only after deposit.
+`LICENSE` (MIT) and `CITATION.cff`. The public repository is https://github.com/mhmtbygn/QuantumMotif; tag `v1.3.0` is the package submitted with the manuscript; tags `v1.3.1` and `v1.3.2` are the revisions described below. No DOI has been assigned; one should be added only after deposit.
 
 
 ## Revision 1.3.0: verification provenance and domain
@@ -106,3 +108,12 @@ The preceding partial-run provenance is historical. All 179 checks (100 A, 72 B,
 Version 1.3.1 changes no computational source file. The author metadata in `README.md`, `CITATION.cff` and `zenodo_metadata.json` list the three authors. `figures/make_figures.py` writes the PNG figures at 600 dpi instead of 400 dpi; the figures in `figures/` were regenerated with it.
 
 The single command `python run_all.py` was executed once more from an unmodified copy of version 1.3.0 (Python 3.11.16, SymPy 1.14.0, mpmath 1.4.1, NumPy 2.4.6, Matplotlib 3.11.2, Windows). All 179 checks (100 A, 72 B, 7 C) passed in 848.6 s, and `python -m pytest tests` passed all 25 items. The outputs of that run are stored in `results/rerun_single_command_2026-12/`. The exact columns of its `benchmarks.csv` coincide with `results/benchmarks.csv`; only run times differ (exact threshold 0.008 s to 41.5 s per family in the rerun, 0.015 s to 47.0 s in the reported run; peak memory below 2 MB in both). The files in `results/` outside that folder are the reported outputs of version 1.3.0 and were not overwritten. `results/SHA256SUMS.txt` was regenerated with `write_manifest()` after these changes; the manifest of version 1.3.0 is available at tag `v1.3.0`.
+
+
+## Revision 1.3.2: phase factor at negative imaginary energy and exact interval end points
+
+`tests/test_negative_imaginary_energy.py` checks Theorem 7.2(b) at both signs of the imaginary part of the energy. For the Pell phase chain at z = 1/3 + i the Gaussian-rational pencil gives F(n) = (-i)^|n| Q(n); complex conjugation of all data gives a pencil at z = 1/3 - i with Hermitian, positive semidefinite couplings and F(n) = i^|n| Q(n), exactly on 8 x 6 orders, and the test confirms that the factor (-i)^|n| does not hold there. Both arrays have the zero set of Q.
+
+`benchmarks/exact_intervals.py` writes `results/threshold_intervals_exact.csv` with the exact rational end points of the isolating intervals of the thresholds of Table 2 and decimal end points rounded outward to twelve places (lower end down, upper end up). The reports print these end points rounded to twelve places, so the two printed ends can coincide.
+
+In all published versions, an environment-variable setting of the earlier test platform is omitted from `results/clean_test_1_3_0/run_parallel.py` and from the wording of four historical report files, and the author metadata use ASCII spelling; the SHA-256 manifests stored by the earlier runs (for example in `results/rerun_single_command_2026-12/`) do not cover these edits. No computational source file of version 1.3.0 was changed. `results/SHA256SUMS.txt` was regenerated.

@@ -22,7 +22,7 @@
     ],
     "access_right": "open",
     "license": "mit",
-    "version": "1.3.1",
+    "version": "1.3.2",
     "keywords": [
       "Hermitian pencils",
       "Skolem problem",
@@ -34,7 +34,7 @@
     ],
     "publication_date": "2026-12-07",
     "language": "eng",
-    "notes": "DOI pending actual deposit. Version 1.3.1 adds the three-author metadata, 600 dpi figure output and the outputs of a single-command rerun of version 1.3.0 (results/rerun_single_command_2026-12/); no computational source file was changed. Revision audit distinguishes historical full run from fresh verifier checks; see README and results.",
+    "notes": "DOI pending actual deposit. Version 1.3.2 adds a regression test of the phase factor of Theorem 7.2(b) at energies with negative imaginary part and the exact rational end points of the threshold intervals (results/threshold_intervals_exact.csv). Version 1.3.1 added the author metadata, 600 dpi figure output and the outputs of a single-command rerun of version 1.3.0 (results/rerun_single_command_2026-12/). No computational source file of version 1.3.0 was changed.",
     "related_identifiers": [
       {
         "identifier": "https://github.com/mhmtbygn/QuantumMotif",
