@@ -11,7 +11,7 @@ ORCID 0000-0001-9677-5684) and Mehmet Baygin² (mehmet.baygin@erzurum.edu.tr; OR
 ² Department of Computer Engineering, Faculty of Engineering and Architecture, Erzurum Technical University, 25050 Erzurum, Turkiye.  
 * Corresponding author.
 
-Repository: https://github.com/mhmtbygn/QuantumMotif (latest release v1.3.3).
+Repository: https://github.com/mhmtbygn/QuantumMotif (latest release v1.3.4).
 
 ## Run
 
@@ -85,7 +85,7 @@ seeds.
 
 ## Licence and citation
 
-`LICENSE` (MIT) and `CITATION.cff`. The public repository is https://github.com/mhmtbygn/QuantumMotif; tag `v1.3.0` is the package submitted with the manuscript; tags `v1.3.1`, `v1.3.2` and `v1.3.3` are the revisions described below. No DOI has been assigned; one should be added only after deposit.
+`LICENSE` (MIT) and `CITATION.cff`. The public repository is https://github.com/mhmtbygn/QuantumMotif; tag `v1.3.0` is the package submitted with the manuscript; tags `v1.3.1`, `v1.3.2`, `v1.3.3` and `v1.3.4` are the revisions described below. No DOI has been assigned; one should be added only after deposit.
 
 
 ## Revision 1.3.0: verification provenance and domain
@@ -128,3 +128,24 @@ No computational source file of version 1.3.0 was changed; the new scripts only 
 - `python benchmarks/ordering_study.py` writes `results/ordering_study.csv`: the phase-chain dimension over all variable orderings for 20 polynomials. The minimum over orderings is an upper bound for the minimal realisation dimension, not a proof of minimality.
 - `python benchmarks/repeat_timing.py` writes `results/benchmarks_repeated.csv`: median, interquartile range and maximum of the threshold time over five repetitions after a warm-up call; the exact end points agreed in every repetition.
 - `python benchmarks/tight_binding_examples.py` writes `results/tight_binding_examples.json`: certified zero sets for SSH, Aharonov-Bohm and Anderson tight-binding examples and the closed-form zero set of the two-coupling SSH array.
+
+
+## Revision 1.3.4: branch coverage and complete rerun
+
+The verifier and all computational modules are unchanged. `requirements-dev.txt` now pins `coverage==7.18.0`.
+
+- `python -m certified_verification.branch_coverage` writes `results/verifier_branch_coverage.json`. It runs the workload of `extended_campaign.py` (same seeds), two unit calls and six calls of the command-line entry point under coverage.py in branch mode. Result: 272 of 272 branches and 570 of 572 statements of `verify_certificate.py`; the two unreached statements are the RESOURCE_LIMIT exception handler of the command-line entry point. Coverage is evidence about the tests, not a proof of correctness.
+- `results/clean_rerun_v1.3.4/` records a complete rerun of this version from a copy without `.git` in a fresh virtual environment (Python 3.13.18, SymPy 1.14.0, mpmath 1.3.0, NumPy 2.5.3, Matplotlib 3.11.2, pytest 9.1.1, coverage 7.18.0): `run_all.py` (179 of 179 checks: 100 exact, 72 certified, 7 numerical), 26 of 26 pytest items, the repeated timings, the ordering study, the tight-binding examples, the extended campaign, the branch coverage and the manifest. All 21 certificate files, the exact columns of `benchmarks.csv`, `ordering_study.csv`, `tight_binding_examples.json`, `verifier_robustness.json`, the counts of `verifier_extended_campaign.json` and the three figures were identical to the committed files; only run times differ. pytest ran concurrently in a second copy, so the rerun times are indicative only.
+
+### Verification campaigns by version
+
+| Version | Campaign | Result |
+|---|---|---|
+| 1.3.0 | check catalogue | 179 checks (100 A, 72 B, 7 C) passed; 25 pytest items |
+| 1.3.0 | verifier robustness (historical) | 18 genuine accepted; 34 forged in 25 classes rejected; 720 mutants: 642 rejected, 78 accepted with equivalent claims; 40 property-based instances; 27 structural cases: 25 rejected, 2 RESOURCE_LIMIT; line coverage 546 of 553 (98.7%) |
+| 1.3.1 | single-command rerun of 1.3.0 | 179 of 179 checks, 25 pytest items |
+| 1.3.2 | regression test | 26 pytest items |
+| 1.3.3 | extended campaign | the same 18 genuine, 34 forged and 27 structural inputs rerun, plus 6 new targeted inputs (67 adversarial inputs in total, 6 of them new); 1080 new mutants: 976 rejected, 104 equivalent; 120 property-based instances; line coverage 553 of 553 |
+| 1.3.4 | branch coverage and complete rerun | 272 of 272 branches; all exact outputs identical |
+
+Counts of different campaigns are not added. RESOURCE_LIMIT is a software outcome and not a decision about an instance.

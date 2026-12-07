@@ -1,0 +1,171 @@
+{
+ "environment": {
+  "python": "3.13.18",
+  "implementation": "CPython",
+  "os": "Windows-11-10.0.26300-SP0",
+  "sympy": "1.14.0",
+  "mpmath": "1.3.0",
+  "numpy": "2.5.3",
+  "matplotlib": "3.11.2",
+  "pytest": "9.1.1",
+  "coverage": "7.18.0",
+  "executable_kind": "fresh virtual environment"
+ },
+ "steps": [
+  {
+   "cmd": "run_all.py",
+   "returncode": 0,
+   "seconds": 631.8,
+   "log": "run_all_log.txt"
+  },
+  {
+   "cmd": "benchmarks/repeat_timing.py",
+   "returncode": 0,
+   "seconds": 221.8,
+   "log": "repeat_timing_log.txt"
+  },
+  {
+   "cmd": "benchmarks/ordering_study.py",
+   "returncode": 0,
+   "seconds": 8.4,
+   "log": "ordering_study_log.txt"
+  },
+  {
+   "cmd": "benchmarks/tight_binding_examples.py",
+   "returncode": 0,
+   "seconds": 0.4,
+   "log": "tight_binding_log.txt"
+  },
+  {
+   "cmd": "-m certified_verification.extended_campaign",
+   "returncode": 0,
+   "seconds": 92.6,
+   "log": "extended_campaign_log.txt"
+  },
+  {
+   "cmd": "-m certified_verification.branch_coverage",
+   "returncode": 0,
+   "seconds": 23.8,
+   "log": "branch_coverage_log.txt",
+   "note": "rerun after adding unit and command-line calls; result in results/verifier_branch_coverage.json"
+  },
+  {
+   "cmd": "-c from run_all import write_manifest; write_manifest()",
+   "returncode": 0,
+   "seconds": 0.8,
+   "log": "manifest_log.txt"
+  },
+  {
+   "cmd": "pytest -q tests",
+   "returncode": 0,
+   "seconds": 979.7,
+   "log": "pytest_log.txt"
+  }
+ ],
+ "date": "2026-12-07",
+ "source": "copy of the v1.3.4 working tree without .git, run in a fresh virtual environment with requirements-dev.txt",
+ "parallelism": "pytest ran in a second copy concurrently with the other steps; run times are indicative only",
+ "verification_report": {
+  "tests": 179,
+  "passed": 179,
+  "failed": 0,
+  "skipped": 0,
+  "exact": 100,
+  "certified": 72,
+  "numerical": 7,
+  "seconds": 630.7
+ },
+ "pytest": "26 passed in 611.82s (0:10:11)",
+ "comparison_with_committed_results": {
+  "certificates": {
+   "files": 21,
+   "identical_json": 21,
+   "differing": []
+  },
+  "benchmarks.csv": {
+   "rows": 17,
+   "exact_columns": [
+    "family",
+    "kind",
+    "blocks",
+    "dimension",
+    "q_thm55",
+    "q_thm58",
+    "q_star_low",
+    "q_star_high",
+    "minpoly_degree",
+    "q_simple",
+    "kappa_thm55",
+    "kappa_thm58",
+    "kappa_simple_q",
+    "bits_W_thm55",
+    "bits_W_thm58",
+    "bits_W_simple_q",
+    "bits_MW_max",
+    "ldl_certificate_bytes"
+   ],
+   "timing_columns": [
+    "seconds_construct",
+    "seconds_threshold",
+    "peak_memory_MB"
+   ],
+   "exact_identical": true,
+   "seconds_threshold_range_new": [
+    0.006,
+    31.953
+   ],
+   "peak_mem_max_new": 1.96
+  },
+  "ordering_study.csv": {
+   "rows": 20,
+   "all_columns_identical": true,
+   "differing": []
+  },
+  "benchmarks_repeated.csv": {
+   "rows": 17,
+   "identical_exact_output_all": true,
+   "median_range_new": [
+    0.007,
+    33.486
+   ],
+   "iqr_max_new": 0.364,
+   "median_range_old": [
+    0.008,
+    41.198
+   ],
+   "iqr_max_old": 0.163
+  },
+  "tight_binding_examples.json": {
+   "identical": true,
+   "differing_keys": []
+  },
+  "verifier_robustness.json": {
+   "differing_keys": []
+  },
+  "verifier_extended_campaign.json": {
+   "differing_keys": [
+    "seconds"
+   ]
+  },
+  "Figure1_Pell_pencil.png": {
+   "identical_bytes": true
+  },
+  "Figure2_decidability_map.png": {
+   "identical_bytes": true
+  },
+  "Figure3_symmetriser_threshold.png": {
+   "identical_bytes": true
+  }
+ },
+ "branch_coverage": {
+  "statements": 572,
+  "statements_covered": 570,
+  "branches": 272,
+  "branches_covered": 272,
+  "branch_coverage": 1.0,
+  "missing_lines": [
+   "713: except (MemoryError, RecursionError, OverflowError):",
+   "714: status = \"RESOURCE_LIMIT\""
+  ]
+ }
+}

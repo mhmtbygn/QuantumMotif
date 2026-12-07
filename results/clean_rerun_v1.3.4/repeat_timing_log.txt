@@ -1,0 +1,17 @@
+{'family': 'staircase 1x1', 'repeats': 5, 'median_s': '0.043', 'iqr_s': '0.000', 'max_s': '0.044', 'min_s': '0.043', 'peak_memory_MB': '0.02', 'identical_exact_output': True}
+{'family': 'staircase 2x2', 'repeats': 5, 'median_s': '0.412', 'iqr_s': '0.020', 'max_s': '0.421', 'min_s': '0.395', 'peak_memory_MB': '0.10', 'identical_exact_output': True}
+{'family': 'staircase 3x3', 'repeats': 5, 'median_s': '1.939', 'iqr_s': '0.044', 'max_s': '1.976', 'min_s': '1.927', 'peak_memory_MB': '0.36', 'identical_exact_output': True}
+{'family': 'staircase 1x1x1', 'repeats': 5, 'median_s': '0.654', 'iqr_s': '0.012', 'max_s': '0.660', 'min_s': '0.645', 'peak_memory_MB': '0.14', 'identical_exact_output': True}
+{'family': 'staircase 1x2x1', 'repeats': 5, 'median_s': '3.059', 'iqr_s': '0.015', 'max_s': '3.104', 'min_s': '3.031', 'peak_memory_MB': '0.41', 'identical_exact_output': True}
+{'family': 'staircase 1x1x1x1', 'repeats': 5, 'median_s': '33.486', 'iqr_s': '0.364', 'max_s': '33.831', 'min_s': '33.421', 'peak_memory_MB': '1.50', 'identical_exact_output': True}
+{'family': 'product of 2 linear factors', 'repeats': 5, 'median_s': '0.007', 'iqr_s': '0.000', 'max_s': '0.007', 'min_s': '0.007', 'peak_memory_MB': '0.01', 'identical_exact_output': True}
+{'family': 'product of 3 linear factors', 'repeats': 5, 'median_s': '0.018', 'iqr_s': '0.000', 'max_s': '0.018', 'min_s': '0.018', 'peak_memory_MB': '0.02', 'identical_exact_output': True}
+{'family': 'product of 4 linear factors', 'repeats': 5, 'median_s': '0.047', 'iqr_s': '0.000', 'max_s': '0.047', 'min_s': '0.047', 'peak_memory_MB': '0.03', 'identical_exact_output': True}
+{'family': 'product of 5 linear factors', 'repeats': 5, 'median_s': '0.109', 'iqr_s': '0.001', 'max_s': '0.111', 'min_s': '0.108', 'peak_memory_MB': '0.07', 'identical_exact_output': True}
+{'family': 'product of 6 linear factors', 'repeats': 5, 'median_s': '0.227', 'iqr_s': '0.002', 'max_s': '0.229', 'min_s': '0.221', 'peak_memory_MB': '0.07', 'identical_exact_output': True}
+{'family': 'product of 7 linear factors', 'repeats': 5, 'median_s': '0.433', 'iqr_s': '0.004', 'max_s': '0.440', 'min_s': '0.425', 'peak_memory_MB': '0.10', 'identical_exact_output': True}
+{'family': 'product of 8 linear factors', 'repeats': 5, 'median_s': '0.787', 'iqr_s': '0.003', 'max_s': '0.807', 'min_s': '0.771', 'peak_memory_MB': '0.15', 'identical_exact_output': True}
+{'family': 'product of 9 linear factors', 'repeats': 5, 'median_s': '1.341', 'iqr_s': '0.004', 'max_s': '1.346', 'min_s': '1.326', 'peak_memory_MB': '0.19', 'identical_exact_output': True}
+{'family': 'Pell n1^2 - 2 n2^2 - 1', 'repeats': 5, 'median_s': '0.020', 'iqr_s': '0.000', 'max_s': '0.020', 'min_s': '0.019', 'peak_memory_MB': '0.03', 'identical_exact_output': True}
+{'family': 'Markov x^2 + y^2 + z^2 - 3xyz', 'repeats': 5, 'median_s': '0.199', 'iqr_s': '0.003', 'max_s': '0.201', 'min_s': '0.197', 'peak_memory_MB': '0.07', 'identical_exact_output': True}
+{'family': 'separable sum of 5 quadratics', 'repeats': 5, 'median_s': '0.846', 'iqr_s': '0.007', 'max_s': '0.877', 'min_s': '0.840', 'peak_memory_MB': '0.16', 'identical_exact_output': True}

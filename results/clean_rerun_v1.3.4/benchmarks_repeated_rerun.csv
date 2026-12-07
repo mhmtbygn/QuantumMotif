@@ -1,0 +1,18 @@
+family,repeats,median_s,iqr_s,max_s,min_s,peak_memory_MB,identical_exact_output
+staircase 1x1,5,0.043,0.000,0.044,0.043,0.02,True
+staircase 2x2,5,0.412,0.020,0.421,0.395,0.10,True
+staircase 3x3,5,1.939,0.044,1.976,1.927,0.36,True
+staircase 1x1x1,5,0.654,0.012,0.660,0.645,0.14,True
+staircase 1x2x1,5,3.059,0.015,3.104,3.031,0.41,True
+staircase 1x1x1x1,5,33.486,0.364,33.831,33.421,1.50,True
+product of 2 linear factors,5,0.007,0.000,0.007,0.007,0.01,True
+product of 3 linear factors,5,0.018,0.000,0.018,0.018,0.02,True
+product of 4 linear factors,5,0.047,0.000,0.047,0.047,0.03,True
+product of 5 linear factors,5,0.109,0.001,0.111,0.108,0.07,True
+product of 6 linear factors,5,0.227,0.002,0.229,0.221,0.07,True
+product of 7 linear factors,5,0.433,0.004,0.440,0.425,0.10,True
+product of 8 linear factors,5,0.787,0.003,0.807,0.771,0.15,True
+product of 9 linear factors,5,1.341,0.004,1.346,1.326,0.19,True
+Pell n1^2 - 2 n2^2 - 1,5,0.020,0.000,0.020,0.019,0.03,True
+Markov x^2 + y^2 + z^2 - 3xyz,5,0.199,0.003,0.201,0.197,0.07,True
+separable sum of 5 quadratics,5,0.846,0.007,0.877,0.840,0.16,True

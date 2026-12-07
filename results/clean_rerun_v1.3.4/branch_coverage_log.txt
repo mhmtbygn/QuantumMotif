@@ -1,0 +1,54 @@
+{
+ "tool": "coverage.py 7.18.0, branch mode",
+ "workload": "extended_campaign.run (same seeds); campaign line tracer disabled",
+ "campaign_false_acceptances": 0,
+ "campaign_genuine_accepted": "18/18",
+ "statements": 572,
+ "statements_covered": 570,
+ "statements_missing": 2,
+ "excluded_lines": 0,
+ "branches": 272,
+ "branches_covered": 272,
+ "branches_partial": 0,
+ "branches_missing": 0,
+ "branch_coverage": 1.0,
+ "note": "Statement counts of coverage.py differ from the 553 executable lines counted by extended_campaign.py, which uses the line table of the compiled code object and excludes the __main__ block.",
+ "unit_and_cli_calls": {
+  "sturm_of_constant": 2,
+  "divisors_of_10": [
+   -10,
+   -5,
+   -2,
+   -1,
+   1,
+   2,
+   5,
+   10
+  ],
+  "cli: valid certificate": {
+   "exit_code": 0,
+   "output": "CERTIFICATE VALID"
+  },
+  "cli: certificate with separate instance file": {
+   "exit_code": 0,
+   "output": "CERTIFICATE VALID"
+  },
+  "cli: unlimited budget": {
+   "exit_code": 0,
+   "output": "CERTIFICATE VALID"
+  },
+  "cli: zero budget": {
+   "exit_code": 0,
+   "output": "CERTIFICATE VALID"
+  },
+  "cli: negative budget": {
+   "exit_code": 2,
+   "output": ""
+  },
+  "cli: missing file": {
+   "exit_code": 1,
+   "output": "CERTIFICATE REJECTED"
+  }
+ },
+ "seconds": 23.5
+}

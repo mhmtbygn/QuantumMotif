@@ -1,0 +1,30 @@
+definite_regime.checks                       1.0 s
+indefinite_regime.checks                    44.2 s
+indefinite_regime.checks_psd               138.0 s
+diophantine_encoding.checks                  1.4 s
+accretive_symmetrizer.checks                 3.1 s
+accretive_symmetrizer.checks_sharp          11.6 s
+accretive_symmetrizer.checks_theory        234.1 s
+complex_regime.checks                       10.8 s
+complex_regime.checks_rational              37.2 s
+complex_regime.checks_diagonal               0.3 s
+sign_balanced.checks                         0.3 s
+realisation.checks                           1.8 s
+certified_verification.checks                1.1 s
+certified_verification.adversarial          57.7 s
+staircase 1x1 0.029
+staircase 2x2 0.248
+staircase 3x3 1.666
+staircase 1x1x1 0.575
+staircase 1x2x1 2.842
+staircase 1x1x1x1 31.953
+product of 2 linear factors 0.006
+product of 3 linear factors 0.016
+product of 4 linear factors 0.040
+product of 5 linear factors 0.092
+product of 6 linear factors 0.198
+product of 7 linear factors 0.388
+product of 8 linear factors 0.709
+product of 9 linear factors 1.227
+benchmarks.run_benchmarks                   67.1 s
+{"tests": 179, "passed": 179, "failed": 0, "skipped": 0, "exact": 100, "certified": 72, "numerical": 7, "seconds": 630.7}
